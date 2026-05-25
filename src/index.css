@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-cblack: #0A0A0A;
+  --color-cdark: #111111;
+  --color-ccard: #161616;
+  --color-cborder: #2A2A2A;
+  --color-cgold: #C9A84C;
+  --color-cgold-light: #F5D78E;
+  --color-cwhite: #F5F5F5;
+  --color-cmuted: #888888;
+  --color-cgreen: #3FCE7A;
+  --color-cred-alert: #E03C3C;
+  --color-cblue: #6E8CFF;
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-gold: pulseGold 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-rev: marquee 30s linear infinite reverse;
+  --animate-spin-slow: spin 20s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-16px); }
+  }
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+    50% { box-shadow: 0 0 0 14px rgba(201,168,76,0); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+/* =============================================
+   BASE RESET
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #0A0A0A;
+  color: #F5F5F5;
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 2px; }
+
+/* =============================================
+   UTILITY CLASSES
+   ============================================= */
+
+.gold-text {
+  background: linear-gradient(135deg, #C9A84C 0%, #F5D78E 50%, #C9A84C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #C9A84C 0%, #F5D78E 30%, #fff8e1 50%, #F5D78E 70%, #C9A84C 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* =============================================
+   NEOPOP BUTTON
+   FIX: Uses box-shadow instead of ::after pseudo-element.
+   The old ::after with z-index:-1 caused sections to overlap
+   because stacking contexts were broken.
+   ============================================= */
+.neopop-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 4px 4px 0px #7A5E1A;
+  border: none;
+  outline: none;
+  background: #C9A84C;
+  color: #0A0A0A;
+}
+.neopop-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #7A5E1A;
+}
+.neopop-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #7A5E1A;
+}
+
+.neopop-btn-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 4px 4px 0px rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  outline: none;
+  background: transparent;
+  color: #F5F5F5;
+}
+.neopop-btn-outline:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px rgba(255,255,255,0.15);
+}
+.neopop-btn-outline:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px rgba(255,255,255,0.1);
+}
+
+/* =============================================
+   NEOPOP CARD
+   FIX: Uses box-shadow instead of ::after pseudo-element.
+   ============================================= */
+.neopop-card {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 5px 5px 0px #7A5E1A;
+}
+.neopop-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px #7A5E1A;
+}
+
+/* =============================================
+   DIVIDERS
+   ============================================= */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+}
+.divider-dark {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #2A2A2A, transparent);
+}
+
+/* =============================================
+   MARQUEE
+   ============================================= */
+.marquee-wrap { overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: marquee 30s linear infinite; }
+.marquee-track-rev { display: inline-flex; animation: marquee 30s linear infinite reverse; }
+
+/* =============================================
+   SCROLL REVEAL
+   ============================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

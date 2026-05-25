@@ -1,0 +1,1844 @@
+CRED Clone - Project Structure & Source Code
+Generated: 2026-05-25 14:26:15
+Root: c:\Nick\CRED Clone
+Note: node_modules, dist, .git, package-lock.json excluded. Binary images listed with metadata only.
+================================================================================
+
+DIRECTORY TREE
+--------------------------------------------------------------------------------
+CRED Clone/
+  .gitignore
+  eslint.config.js
+  index.html
+  package.json
+  package-lock.json
+  README.md
+  structure.txt
+  vite.config.js
+  public/
+    favicon.svg
+    icons.svg
+  src/
+    App.css
+    App.jsx
+    index.css
+    main.jsx
+    assets/
+      ccbp-fold-fallback (1).webp
+      ccbp-fold-fallback.webp
+      ccbp-fold-poster (1).webp
+      ccbp-fold-poster.webp
+      hero.png
+      hero-desktop-fallback.webp
+      hero-desktop-poster.webp
+      phone-ticker-desktop-fallback-final.webp
+      phone-ticker-mobile-fallback-final.webp
+      phone-ticker-mobile-poster-final.webp
+      react.svg
+      rewards-desktop-fallback.webp
+      rewards-mobile-fallback.webp
+      vite.svg
+    components/
+      AppShowcase.jsx
+      DownloadCTA.jsx
+      ExclusiveSection.jsx
+      FeaturesSection.jsx
+      Footer.jsx
+      Hero.jsx
+      MarqueeSection.jsx
+      Navbar.jsx
+      NeoPOPShowcase.jsx
+      SecuritySection.jsx
+      StatsSection.jsx
+      TestimonialsSection.jsx
+      TrustSection.jsx
+    hooks/
+      useReveal.js
+
+================================================================================
+FILE CONTENTS
+================================================================================
+
+================================================================================
+FILE: .gitignore
+================================================================================
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+================================================================================
+FILE: eslint.config.js
+================================================================================
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+  },
+])
+
+================================================================================
+FILE: index.html
+================================================================================
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cred-clone</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+================================================================================
+FILE: package.json
+================================================================================
+{
+  "name": "cred-clone",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "framer-motion": "^12.40.0",
+    "react": "^19.2.6",
+    "react-countup": "^6.5.3",
+    "react-dom": "^19.2.6",
+    "react-icons": "^5.6.0",
+    "react-intersection-observer": "^10.0.3",
+    "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "vite": "^8.0.12"
+  }
+}
+
+================================================================================
+FILE: public\favicon.svg
+================================================================================
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+
+================================================================================
+FILE: public\icons.svg
+================================================================================
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bluesky-icon" viewBox="0 0 16 17">
+    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
+    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
+  </symbol>
+  <symbol id="discord-icon" viewBox="0 0 20 19">
+    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
+  </symbol>
+  <symbol id="documentation-icon" viewBox="0 0 21 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
+  </symbol>
+  <symbol id="github-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
+  </symbol>
+  <symbol id="social-icon" viewBox="0 0 20 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
+  </symbol>
+  <symbol id="x-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+
+================================================================================
+FILE: README.md
+================================================================================
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+================================================================================
+FILE: src\App.css
+================================================================================
+@import "tailwindcss";
+
+================================================================================
+FILE: src\App.jsx
+================================================================================
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import ExclusiveSection from "./components/ExclusiveSection";
+import FeaturesSection from "./components/FeaturesSection";
+import StatsSection from "./components/StatsSection";
+import AppShowcase from "./components/AppShowcase";
+import MarqueeSection from "./components/MarqueeSection";
+import TestimonialsSection from "./components/TestimonialsSection";
+import SecuritySection from "./components/SecuritySection";
+import DownloadCTA from "./components/DownloadCTA";
+import Footer from "./components/Footer";
+
+export default function App() {
+  return (
+    <div style={{ background: "#0A0A0A", minHeight: "100vh" }}>
+      <Navbar />
+      <main>
+        <Hero />
+        <ExclusiveSection />
+        <FeaturesSection />
+        <StatsSection />
+        <AppShowcase />
+        <MarqueeSection />
+        <TestimonialsSection />
+        <SecuritySection />
+        <DownloadCTA />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+================================================================================
+FILE: src\assets\ccbp-fold-fallback (1).webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 17630 bytes
+
+================================================================================
+FILE: src\assets\ccbp-fold-fallback.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 27384 bytes
+
+================================================================================
+FILE: src\assets\ccbp-fold-poster (1).webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 4876 bytes
+
+================================================================================
+FILE: src\assets\ccbp-fold-poster.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 7520 bytes
+
+================================================================================
+FILE: src\assets\hero.png
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 13057 bytes
+
+================================================================================
+FILE: src\assets\hero-desktop-fallback.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 30538 bytes
+
+================================================================================
+FILE: src\assets\hero-desktop-poster.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 26238 bytes
+
+================================================================================
+FILE: src\assets\phone-ticker-desktop-fallback-final.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 30784 bytes
+
+================================================================================
+FILE: src\assets\phone-ticker-mobile-fallback-final.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 40030 bytes
+
+================================================================================
+FILE: src\assets\phone-ticker-mobile-poster-final.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 6850 bytes
+
+================================================================================
+FILE: src\assets\react.svg
+================================================================================
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+
+================================================================================
+FILE: src\assets\rewards-desktop-fallback.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 103328 bytes
+
+================================================================================
+FILE: src\assets\rewards-mobile-fallback.webp
+================================================================================
+[BINARY FILE - content not embedded]
+Size: 154018 bytes
+
+================================================================================
+FILE: src\assets\vite.svg
+================================================================================
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
+
+================================================================================
+FILE: src\components\AppShowcase.jsx
+================================================================================
+import { motion } from "framer-motion";
+
+const products = [
+  { id: "01", name: "CRED Pay", headline: "Pay.\nEarn.\nRepeat.", desc: "One-tap bill payments. Earn coins on every payment.", color: "#C9A84C", bg: "#161616", tags: ["Credit Cards", "UPI", "Autopay"] },
+  { id: "02", name: "CRED Store", headline: "Shop\nDifferently.", desc: "Premium products at member prices.", color: "#3FCE7A", bg: "#0D1A0D", tags: ["Electronics", "Fashion", "Lifestyle"] },
+  { id: "03", name: "CRED Travel", headline: "Fly\nPremium.", desc: "Exclusive member fares on flights and hotels.", color: "#6E8CFF", bg: "#0D0D1A", tags: ["Flights", "Hotels", "Experiences"] },
+  { id: "04", name: "CRED Mint", headline: "Save.\nEarn More.", desc: "High-yield savings and smart investment options.", color: "#FF7A5C", bg: "#1A0D0D", tags: ["Savings", "FDs", "Gold"] },
+];
+
+export default function AppShowcase() {
+  return (
+    <section style={{ background: "#111111", padding: "0 24px" }}>
+      <div className="divider-gold" />
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 0" }}>
+        <div style={{ marginBottom: 48 }}>
+          <p style={{ color: "#C9A84C", fontSize: 11, letterSpacing: "0.35em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", marginBottom: 12 }}>
+            — The CRED Universe —
+          </p>
+          <h2 style={{ fontSize: "clamp(2.5rem, 7vw, 6rem)", fontWeight: 900, lineHeight: 0.9, color: "#F5F5F5", textTransform: "uppercase" }}>
+            One App. <span className="gold-text">Infinite Rewards.</span>
+          </h2>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+          {products.map((p, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              whileHover={{ y: -6 }}
+              style={{ background: p.bg, padding: 32, cursor: "pointer", transition: "box-shadow 0.2s", boxShadow: `4px 4px 0px ${p.color}25` }}
+              onMouseEnter={(e) => (e.currentTarget.style.boxShadow = `6px 6px 0px ${p.color}55`)}
+              onMouseLeave={(e) => (e.currentTarget.style.boxShadow = `4px 4px 0px ${p.color}25`)}
+            >
+              <span style={{ fontSize: 44, fontWeight: 900, color: p.color, opacity: 0.1, display: "block", fontFamily: "'Space Mono', monospace" }}>{p.id}</span>
+              <p style={{ fontSize: 11, letterSpacing: "0.25em", textTransform: "uppercase", color: p.color, fontFamily: "'Space Mono', monospace", marginTop: 12 }}>{p.name}</p>
+              <h3 style={{ fontSize: 28, fontWeight: 900, lineHeight: 1.1, textTransform: "uppercase", color: "#F5F5F5", marginTop: 6, whiteSpace: "pre-line" }}>{p.headline}</h3>
+              <p style={{ color: "#888888", fontSize: 13, lineHeight: 1.6, marginTop: 10 }}>{p.desc}</p>
+              <div style={{ marginTop: 20, display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {p.tags.map((t) => (
+                  <span key={t} style={{ fontSize: 11, padding: "4px 10px", border: `1px solid ${p.color}40`, color: p.color }}>{t}</span>
+                ))}
+              </div>
+              <p style={{ marginTop: 16, fontSize: 12, fontFamily: "'Space Mono', monospace", color: p.color }}>EXPLORE →</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+      <div className="divider-dark" />
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\DownloadCTA.jsx
+================================================================================
+import { motion } from "framer-motion";
+import { SiGoogleplay, SiAppstore } from "react-icons/si";
+import { FiArrowRight } from "react-icons/fi";
+
+export default function DownloadCTA() {
+  return (
+    <section style={{ background: "#0A0A0A", padding: "96px 24px", position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", overflow: "hidden" }}>
+        <span style={{ fontWeight: 900, fontSize: "20vw", color: "rgba(255,255,255,0.012)", lineHeight: 1, userSelect: "none", whiteSpace: "nowrap" }}>CRED</span>
+      </div>
+      <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 600, height: 200, background: "radial-gradient(ellipse, rgba(201,168,76,0.1), transparent)", borderRadius: "50%", filter: "blur(80px)", pointerEvents: "none" }} />
+
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
+        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
+          <p style={{ color: "#C9A84C", fontSize: 11, letterSpacing: "0.35em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", marginBottom: 20 }}>
+            — Join The Club —
+          </p>
+          <h2 style={{ fontSize: "clamp(3rem, 10vw, 8rem)", fontWeight: 900, lineHeight: 0.9, color: "#F5F5F5", textTransform: "uppercase" }}>
+            Join The
+          </h2>
+          <h2 className="shimmer-text" style={{ fontSize: "clamp(3rem, 10vw, 8rem)", fontWeight: 900, lineHeight: 0.9, textTransform: "uppercase", marginBottom: 24 }}>
+            Privileged.
+          </h2>
+          <p style={{ color: "#888888", fontSize: 17, maxWidth: 480, margin: "0 auto 36px", lineHeight: 1.7 }}>
+            Check your credit score eligibility, join CRED, and start earning rewards on every bill payment.
+          </p>
+
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 14, marginBottom: 36 }}>
+            <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+              className="neopop-btn" style={{ fontSize: 15, padding: "14px 28px", display: "flex", alignItems: "center", gap: 8 }}>
+              <SiAppstore /> Download on iOS
+            </motion.button>
+            <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+              className="neopop-btn-outline" style={{ fontSize: 15, padding: "13px 28px", display: "flex", alignItems: "center", gap: 8 }}>
+              <SiGoogleplay style={{ color: "#C9A84C" }} /> Get on Android
+            </motion.button>
+          </div>
+
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }}
+            style={{ display: "inline-flex", alignItems: "center", gap: 20, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(201,168,76,0.2)", padding: "20px 28px" }}>
+            <div style={{ textAlign: "left" }}>
+              <p style={{ color: "#888888", fontSize: 11, fontFamily: "'Space Mono', monospace", marginBottom: 4 }}>MINIMUM CREDIT SCORE</p>
+              <p style={{ color: "#C9A84C", fontWeight: 900, fontSize: 32 }}>750+</p>
+            </div>
+            <div style={{ width: 1, height: 44, background: "#2A2A2A" }} />
+            <div style={{ textAlign: "left" }}>
+              <p style={{ color: "#F5F5F5", fontSize: 14, fontWeight: 600 }}>Check eligibility free</p>
+              <a href="#" style={{ color: "#C9A84C", fontSize: 12, fontFamily: "'Space Mono', monospace", display: "flex", alignItems: "center", gap: 4, marginTop: 4, textDecoration: "none" }}>
+                Free credit check <FiArrowRight />
+              </a>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\ExclusiveSection.jsx
+================================================================================
+import { motion } from "framer-motion";
+import { useReveal } from "../hooks/useReveal";
+
+export default function ExclusiveSection() {
+  const ref = useReveal();
+
+  return (
+    <section style={{ background: "#0A0A0A", padding: "0 24px", position: "relative", overflow: "hidden" }}>
+      <div className="divider-gold" />
+
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 0" }}>
+        {/* Left-aligned headline */}
+        <div ref={ref} className="reveal" style={{ marginBottom: 64 }}>
+          <p style={{ color: "#C9A84C", fontSize: 11, letterSpacing: "0.35em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", marginBottom: 16 }}>
+            — Why CRED —
+          </p>
+          <h2 style={{ fontSize: "clamp(2.8rem, 8vw, 7rem)", fontWeight: 900, lineHeight: 0.9, color: "#F5F5F5", textTransform: "uppercase", marginBottom: 4 }}>
+            Not Everyone
+          </h2>
+          <h2 className="gold-text" style={{ fontSize: "clamp(2.8rem, 8vw, 7rem)", fontWeight: 900, lineHeight: 0.9, textTransform: "uppercase" }}>
+            Gets In.
+          </h2>
+          <p style={{ marginTop: 24, color: "#888888", fontSize: 17, maxWidth: 540, lineHeight: 1.7 }}>
+            CRED is built exclusively for high credit-score individuals. If you qualify,
+            you gain access to a world where paying bills earns you premium rewards.
+          </p>
+        </div>
+
+        {/* Three column grid — CRED style */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 1, background: "#2A2A2A" }}>
+          {[
+            { number: "01", title: "Check Eligibility", desc: "Sign up and verify your credit score. Only 750+ scores get access to CRED's exclusive club." },
+            { number: "02", title: "Pay & Earn", desc: "Pay your credit card bills through CRED and earn CRED coins on every rupee paid." },
+            { number: "03", title: "Unlock Rewards", desc: "Redeem coins for exclusive cashback, deals, travel perks, and hidden vault offers." },
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              style={{ background: "#0A0A0A", padding: 40, cursor: "default", transition: "background 0.3s" }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = "#111111")}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "#0A0A0A")}
+            >
+              <span style={{ fontSize: 52, fontWeight: 900, color: "#1A1A1A", fontFamily: "'Space Mono', monospace", display: "block" }}>
+                {item.number}
+              </span>
+              <h3 style={{ marginTop: 16, color: "#F5F5F5", fontSize: 20, fontWeight: 700 }}>{item.title}</h3>
+              <p style={{ marginTop: 10, color: "#888888", fontSize: 14, lineHeight: 1.7 }}>{item.desc}</p>
+              <div style={{ marginTop: 24, width: 32, height: 2, background: "#C9A84C", transition: "width 0.5s" }}
+                onMouseEnter={(e) => (e.currentTarget.style.width = "64px")}
+                onMouseLeave={(e) => (e.currentTarget.style.width = "32px")}
+              />
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Founder quote */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.3 }}
+          style={{ marginTop: 64, borderLeft: "2px solid #C9A84C", paddingLeft: 32 }}
+        >
+          <blockquote style={{ fontSize: "clamp(1.1rem, 2.5vw, 1.8rem)", fontWeight: 300, color: "#888888", maxWidth: 700, lineHeight: 1.6 }}>
+            "We built CRED to reward behavior that the financial system has long taken for granted —{" "}
+            <span style={{ color: "#F5F5F5", fontWeight: 500 }}>paying your bills on time."</span>
+          </blockquote>
+          <p style={{ marginTop: 16, color: "#C9A84C", fontSize: 13, fontFamily: "'Space Mono', monospace", letterSpacing: "0.1em" }}>
+            — Kunal Shah, Founder & CEO
+          </p>
+        </motion.div>
+      </div>
+
+      <div className="divider-dark" />
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\FeaturesSection.jsx
+================================================================================
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiCreditCard, FiGift, FiTrendingUp, FiSend, FiDollarSign, FiPercent } from "react-icons/fi";
+
+const features = [
+  {
+    icon: FiCreditCard, color: "#C9A84C", tag: "CORE",
+    title: "Credit Card Bills", headline: "Pay Bills,\nEarn Coins.",
+    desc: "Pay all your credit card bills from one place. Every payment earns you CRED coins. Set reminders, track due dates, never miss a payment.",
+    stats: [{ label: "Cards Supported", value: "50+" }, { label: "Avg Pay Time", value: "< 2 min" }],
+  },
+  {
+    icon: FiGift, color: "#F5D78E", tag: "EXCLUSIVE",
+    title: "Rewards & Coins", headline: "Earn on\nEverything.",
+    desc: "1 CRED coin per ₹1 paid. Redeem for exclusive deals, premium brand offers, cashback, and hidden rewards vault unlocks.",
+    stats: [{ label: "Brand Deals", value: "1000+" }, { label: "Avg Saving", value: "₹2,400/mo" }],
+  },
+  {
+    icon: FiTrendingUp, color: "#3FCE7A", tag: "FREE",
+    title: "Credit Score", headline: "Know Your\nScore.",
+    desc: "Free credit score monitoring powered by Experian. Real-time updates, improvement tips, and full visibility into your financial health.",
+    stats: [{ label: "Avg Member Score", value: "790" }, { label: "Updates", value: "Real-time" }],
+  },
+  {
+    icon: FiSend, color: "#6E8CFF", tag: "FAST",
+    title: "UPI Payments", headline: "Pay Anyone,\nEarn Rewards.",
+    desc: "The only UPI app that rewards every transfer. Send money, pay merchants, earn on every single transaction.",
+    stats: [{ label: "Banks", value: "500+" }, { label: "Speed", value: "Instant" }],
+  },
+  {
+    icon: FiDollarSign, color: "#FF7A5C", tag: "INSTANT",
+    title: "CRED Cash", headline: "Credit Line,\nInstantly.",
+    desc: "Pre-approved personal credit up to ₹5 lakh. Zero paperwork. Flexible repayment. Only for CRED members with excellent history.",
+    stats: [{ label: "Max Credit", value: "₹5 Lakh" }, { label: "Approval", value: "Instant" }],
+  },
+  {
+    icon: FiPercent, color: "#C9A84C", tag: "SAVINGS",
+    title: "Cashback Offers", headline: "Save More,\nEvery Day.",
+    desc: "Stack cashback on 1000+ brands. Flash sales, member-only discounts, and tiered rewards that grow with loyalty.",
+    stats: [{ label: "Avg Cashback", value: "8–15%" }, { label: "Flash Deals/wk", value: "200+" }],
+  },
+];
+
+export default function FeaturesSection() {
+  const [active, setActive] = useState(0);
+  const f = features[active];
+
+  return (
+    <section id="features" style={{ background: "#111111", padding: "0 24px", position: "relative" }}>
+      <div className="divider-gold" />
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 0" }}>
+
+        {/* Header */}
+        <div style={{ marginBottom: 40 }}>
+          <p style={{ color: "#C9A84C", fontSize: 11, letterSpacing: "0.35em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", marginBottom: 12 }}>
+            — What You Get —
+          </p>
+          <h2 style={{ fontSize: "clamp(2.5rem, 7vw, 6rem)", fontWeight: 900, lineHeight: 0.9, color: "#F5F5F5", textTransform: "uppercase" }}>
+            Everything <span className="gold-text">You Deserve.</span>
+          </h2>
+        </div>
+
+        {/* Tabs */}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 40, borderBottom: "1px solid #2A2A2A", paddingBottom: 16 }}>
+          {features.map((ft, i) => (
+            <button
+              key={i}
+              onClick={() => setActive(i)}
+              style={{
+                display: "flex", alignItems: "center", gap: 8,
+                padding: "8px 16px", fontSize: 14, fontWeight: 500, cursor: "pointer",
+                border: active === i ? `1px solid #C9A84C` : "1px solid #2A2A2A",
+                color: active === i ? "#C9A84C" : "#888888",
+                background: active === i ? "rgba(201,168,76,0.08)" : "transparent",
+                transition: "all 0.2s",
+                fontFamily: "'Outfit', sans-serif",
+              }}
+            >
+              <ft.icon />
+              <span>{ft.title.split(" ")[0]}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Detail */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}
+            className="block"
+          >
+            {/* Left */}
+            <div>
+              <span style={{
+                display: "inline-block", fontSize: 11, fontFamily: "'Space Mono', monospace",
+                letterSpacing: "0.25em", padding: "6px 12px", marginBottom: 20,
+                color: f.color, border: `1px solid ${f.color}50`,
+              }}>
+                {f.tag}
+              </span>
+              <h3 style={{
+                fontSize: "clamp(2rem, 5vw, 4.5rem)", fontWeight: 900, lineHeight: 1,
+                textTransform: "uppercase", marginBottom: 20, whiteSpace: "pre-line",
+                background: `linear-gradient(135deg, ${f.color}, ${f.color}88)`,
+                WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+              }}>
+                {f.headline}
+              </h3>
+              <p style={{ color: "#888888", fontSize: 15, lineHeight: 1.75, marginBottom: 28 }}>{f.desc}</p>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
+                {f.stats.map((s, i) => (
+                  <div key={i} style={{ background: "#161616", border: "1px solid #2A2A2A", padding: 16 }}>
+                    <p style={{ color: "#888888", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>{s.label}</p>
+                    <p style={{ fontWeight: 900, fontSize: 24, color: f.color }}>{s.value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <motion.button
+                whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+                style={{
+                  background: f.color, color: "#0A0A0A", fontWeight: 700, fontSize: 14,
+                  padding: "12px 24px", border: "none", cursor: "pointer",
+                  boxShadow: `4px 4px 0px ${f.color}50`,
+                  transition: "transform 0.12s ease, box-shadow 0.12s ease",
+                  fontFamily: "'Outfit', sans-serif",
+                }}
+              >
+                Explore {f.title} →
+              </motion.button>
+            </div>
+
+            {/* Right — mock card */}
+            <div>
+              <div style={{
+                background: "rgba(255,255,255,0.03)", border: "1px solid #2A2A2A",
+                padding: 32, position: "relative", overflow: "hidden",
+                boxShadow: `8px 8px 0px ${f.color}15`,
+              }}>
+                <div style={{
+                  position: "absolute", top: -20, right: -20,
+                  width: 160, height: 160, borderRadius: "50%",
+                  background: f.color, opacity: 0.12, filter: "blur(50px)",
+                  pointerEvents: "none",
+                }} />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  {/* Card header */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                      <div style={{ width: 40, height: 40, background: `${f.color}20`, border: `1px solid ${f.color}40`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <f.icon style={{ color: f.color }} />
+                      </div>
+                      <div>
+                        <p style={{ color: "#888888", fontSize: 11, letterSpacing: "0.1em" }}>FEATURE</p>
+                        <p style={{ color: "#F5F5F5", fontWeight: 700, fontSize: 14 }}>{f.title}</p>
+                      </div>
+                    </div>
+                    <span style={{ color: "#2A2A2A", fontFamily: "'Space Mono', monospace", fontSize: 12 }}>CRED</span>
+                  </div>
+
+                  {/* Bar chart */}
+                  <p style={{ color: "#888888", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 10 }}>MONTHLY ACTIVITY</p>
+                  <div style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 80, marginBottom: 20 }}>
+                    {[40, 65, 50, 80, 60, 90, 75].map((h, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ height: 0 }}
+                        animate={{ height: `${h}%` }}
+                        transition={{ delay: i * 0.06, duration: 0.5 }}
+                        style={{
+                          flex: 1, borderRadius: 2,
+                          background: i === 5 ? f.color : `${f.color}25`,
+                        }}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Bottom */}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #2A2A2A", paddingTop: 16 }}>
+                    <div>
+                      <p style={{ color: "#888888", fontSize: 11 }}>CRED COINS</p>
+                      <p style={{ fontWeight: 900, fontSize: 26, color: f.color, marginTop: 2 }}>12,480</p>
+                    </div>
+                    <div style={{ textAlign: "right" }}>
+                      <p style={{ color: "#888888", fontSize: 11 }}>CREDIT SCORE</p>
+                      <p style={{ fontWeight: 900, fontSize: 24, color: "#3FCE7A", marginTop: 2 }}>825</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div className="divider-dark" />
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\Footer.jsx
+================================================================================
+import { motion } from "framer-motion";
+import { FiTwitter, FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
+
+const cols = {
+  Products: ["Credit Cards", "UPI Payments", "CRED Cash", "CRED Travel", "CRED Store", "CRED Garage"],
+  Company: ["About Us", "Careers", "Press", "Investors", "Blog", "Design"],
+  Support: ["Help Center", "Contact Us", "Report Fraud", "FAQ", "Status"],
+  Legal: ["Privacy Policy", "Terms of Use", "Cookie Policy", "Grievance"],
+};
+
+export default function Footer() {
+  return (
+    <footer style={{ background: "#111111", borderTop: "1px solid #2A2A2A", padding: "56px 24px 28px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr 1fr 1fr", gap: 32, marginBottom: 48, flexWrap: "wrap" }}
+          className="block">
+          {/* Brand */}
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+              <div style={{ width: 32, height: 32, background: "#C9A84C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ fontWeight: 900, color: "#0A0A0A", fontSize: 16 }}>C</span>
+              </div>
+              <span style={{ color: "#F5F5F5", letterSpacing: "0.25em", fontSize: 18, fontWeight: 900, fontFamily: "'Space Mono', monospace" }}>CRED</span>
+            </div>
+            <p style={{ color: "#888888", fontSize: 13, lineHeight: 1.7, marginBottom: 20 }}>
+              India's most rewarding credit card management platform. Built for the financially responsible.
+            </p>
+            <div style={{ display: "flex", gap: 8 }}>
+              {[FiTwitter, FiInstagram, FiLinkedin, FiYoutube].map((Icon, i) => (
+                <motion.a key={i} href="#" whileHover={{ scale: 1.15 }}
+                  style={{ width: 36, height: 36, border: "1px solid #2A2A2A", display: "flex", alignItems: "center", justifyContent: "center", color: "#888888", transition: "border-color 0.2s, color 0.2s", textDecoration: "none" }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#C9A84C"; e.currentTarget.style.color = "#C9A84C"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#2A2A2A"; e.currentTarget.style.color = "#888888"; }}
+                >
+                  <Icon style={{ fontSize: 14 }} />
+                </motion.a>
+              ))}
+            </div>
+          </div>
+
+          {/* Link cols */}
+          {Object.entries(cols).map(([section, links]) => (
+            <div key={section}>
+              <h4 style={{ color: "#C9A84C", fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", marginBottom: 16 }}>{section}</h4>
+              <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+                {links.map((l) => (
+                  <li key={l}>
+                    <a href="#" style={{ color: "#888888", fontSize: 13, textDecoration: "none", transition: "color 0.2s" }}
+                      onMouseEnter={(e) => (e.target.style.color = "#F5F5F5")}
+                      onMouseLeave={(e) => (e.target.style.color = "#888888")}
+                    >{l}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom */}
+        <div style={{ borderTop: "1px solid #2A2A2A", paddingTop: 20, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <p style={{ color: "#888888", fontSize: 12, fontFamily: "'Space Mono', monospace" }}>
+            © 2024 Dreamplug Technologies Pvt. Ltd. All rights reserved.
+          </p>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#3FCE7A", display: "inline-block" }} />
+            <span style={{ color: "#888888", fontSize: 12, fontFamily: "'Space Mono', monospace" }}>All systems operational</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+================================================================================
+FILE: src\components\Hero.jsx
+================================================================================
+import { motion } from "framer-motion";
+import { FiArrowRight } from "react-icons/fi";
+import { SiGoogleplay, SiAppstore } from "react-icons/si";
+
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.14, delayChildren: 0.3 } },
+};
+const item = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
+
+export default function Hero() {
+  return (
+    <section style={{
+      position: "relative",
+      minHeight: "100vh",
+      background: "#0A0A0A",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      overflow: "hidden",
+      padding: "80px 24px 60px",
+    }}>
+      {/* Gold radial glow */}
+      <div style={{
+        position: "absolute", top: "30%", left: "50%",
+        transform: "translate(-50%, -50%)",
+        width: 700, height: 400,
+        background: "radial-gradient(ellipse, rgba(201,168,76,0.18) 0%, transparent 70%)",
+        borderRadius: "50%", filter: "blur(60px)", pointerEvents: "none",
+      }} />
+
+      {/* Grid texture */}
+      <div style={{
+        position: "absolute", inset: 0, pointerEvents: "none",
+        backgroundImage: "linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px)",
+        backgroundSize: "80px 80px",
+      }} />
+
+      <motion.div
+        variants={stagger} initial="hidden" animate="show"
+        style={{ position: "relative", zIndex: 1, textAlign: "center", maxWidth: 900, width: "100%" }}
+      >
+        {/* Members badge */}
+        <motion.div variants={item} style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 32 }}>
+          <div style={{
+            display: "flex", alignItems: "center", gap: 8,
+            border: "1px solid rgba(201,168,76,0.4)",
+            padding: "8px 16px",
+          }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#3FCE7A", display: "inline-block" }} />
+            <span style={{ color: "#C9A84C", fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace" }}>
+              Members Only Club
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Headline — real CRED style */}
+        <motion.div variants={item}>
+          <h1 style={{ fontSize: "clamp(3.5rem, 11vw, 9rem)", lineHeight: 0.9, fontWeight: 900, textTransform: "uppercase", letterSpacing: "-0.02em", color: "#F5F5F5", marginBottom: 4 }}>
+            Good Things
+          </h1>
+          <h1 className="shimmer-text" style={{ fontSize: "clamp(3.5rem, 11vw, 9rem)", lineHeight: 0.9, fontWeight: 900, textTransform: "uppercase", letterSpacing: "-0.02em", marginBottom: 4 }}>
+            Happen
+          </h1>
+          <h1 style={{ fontSize: "clamp(3.5rem, 11vw, 9rem)", lineHeight: 0.9, fontWeight: 900, textTransform: "uppercase", letterSpacing: "-0.02em", color: "#F5F5F5" }}>
+            To Good People.
+          </h1>
+        </motion.div>
+
+        {/* Sub */}
+        <motion.p variants={item} style={{ marginTop: 28, color: "#888888", fontSize: 18, maxWidth: 520, margin: "28px auto 0", lineHeight: 1.7 }}>
+          Pay your credit card bills, earn exclusive rewards, and unlock premium experiences.
+          For the financially responsible.
+        </motion.p>
+
+        {/* CTAs */}
+        <motion.div variants={item} style={{ marginTop: 36, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 16 }}>
+          <motion.button
+            whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+            className="neopop-btn"
+            style={{ fontSize: 16, padding: "16px 36px" }}
+          >
+            Get Started <FiArrowRight />
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            className="neopop-btn-outline"
+            style={{ fontSize: 15, padding: "15px 32px" }}
+          >
+            See How It Works
+          </motion.button>
+        </motion.div>
+
+        {/* Store ratings */}
+        <motion.div variants={item} style={{ marginTop: 32, display: "flex", alignItems: "center", justifyContent: "center", gap: 24, color: "#888888", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <SiAppstore style={{ color: "#C9A84C", fontSize: 20 }} />
+            <span style={{ fontSize: 14 }}>App Store</span>
+            <span style={{ color: "#C9A84C", fontSize: 14, fontWeight: 700, marginLeft: 4 }}>4.9 ★</span>
+          </div>
+          <span style={{ width: 1, height: 20, background: "#2A2A2A" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <SiGoogleplay style={{ color: "#C9A84C", fontSize: 20 }} />
+            <span style={{ fontSize: 14 }}>Google Play</span>
+            <span style={{ color: "#C9A84C", fontSize: 14, fontWeight: 700, marginLeft: 4 }}>4.7 ★</span>
+          </div>
+        </motion.div>
+
+        {/* Floating stat pills */}
+        <motion.div variants={item} style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, maxWidth: 440, margin: "48px auto 0" }}>
+          {[
+            { n: "12M+", l: "Members" },
+            { n: "825", l: "Avg Score" },
+            { n: "₹4200Cr", l: "Bills Paid" },
+          ].map((s, i) => (
+            <div
+              key={i}
+              className="glass"
+              style={{
+                padding: "16px 8px",
+                textAlign: "center",
+                animation: `float ${5 + i}s ease-in-out infinite`,
+                animationDelay: `${i * 0.7}s`,
+              }}
+            >
+              <p style={{ color: "#C9A84C", fontWeight: 900, fontSize: 20 }}>{s.n}</p>
+              <p style={{ color: "#888888", fontSize: 11, marginTop: 2, letterSpacing: "0.1em", textTransform: "uppercase" }}>{s.l}</p>
+            </div>
+          ))}
+        </motion.div>
+      </motion.div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }}
+        style={{ position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}
+      >
+        <span style={{ color: "#888888", fontSize: 10, letterSpacing: "0.3em", fontFamily: "'Space Mono', monospace" }}>SCROLL</span>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          style={{ width: 1, height: 40, background: "linear-gradient(to bottom, #C9A84C, transparent)" }}
+        />
+      </motion.div>
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\MarqueeSection.jsx
+================================================================================
+const brands = ["Zomato","Swiggy","Nykaa","Myntra","MakeMyTrip","BookMyShow","Urban Company","Lenskart","Tata Cliq","Ajio","Cult.fit","Mamaearth","PharmEasy","Boat","Bewakoof","Wow Skin"];
+
+export default function MarqueeSection() {
+  const all = [...brands, ...brands];
+  return (
+    <section style={{ background: "#0A0A0A", padding: "48px 0", overflow: "hidden", position: "relative" }}>
+      <div className="divider-gold" style={{ marginBottom: 0 }} />
+      <p style={{ textAlign: "center", color: "#888888", fontSize: 11, letterSpacing: "0.35em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", margin: "32px 0 20px" }}>
+        Rewards from 1000+ premium brands
+      </p>
+      <div className="marquee-wrap" style={{ marginBottom: 10 }}>
+        <div className="marquee-track">
+          {all.map((b, i) => (
+            <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 8, margin: "0 28px", color: "#888888", fontSize: 13, letterSpacing: "0.2em", fontFamily: "'Space Mono', monospace", whiteSpace: "nowrap" }}>
+              <span style={{ color: "rgba(201,168,76,0.25)", fontSize: 10 }}>◆</span>
+              {b.toUpperCase()}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="marquee-wrap">
+        <div className="marquee-track-rev">
+          {[...all].reverse().map((b, i) => (
+            <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 8, margin: "0 28px", color: "#2A2A2A", fontSize: 13, letterSpacing: "0.2em", fontFamily: "'Space Mono', monospace", whiteSpace: "nowrap" }}>
+              <span style={{ color: "rgba(201,168,76,0.08)", fontSize: 10 }}>◇</span>
+              {b.toUpperCase()}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="divider-dark" style={{ marginTop: 32 }} />
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\Navbar.jsx
+================================================================================
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiMenu, FiX } from "react-icons/fi";
+
+const links = [
+  { label: "Pay Bills", href: "#features" },
+  { label: "Rewards", href: "#rewards" },
+  { label: "CRED Store", href: "#store" },
+  { label: "Travel", href: "#travel" },
+  { label: "About", href: "#about" },
+];
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
+
+  return (
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      style={{
+        position: "fixed",
+        top: 0, left: 0, right: 0,
+        zIndex: 50,
+        transition: "background 0.4s ease, border-color 0.4s ease",
+        background: scrolled ? "rgba(10,10,10,0.92)" : "transparent",
+        backdropFilter: scrolled ? "blur(16px)" : "none",
+        borderBottom: scrolled ? "1px solid #2A2A2A" : "1px solid transparent",
+      }}
+    >
+      <nav style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px", height: "64px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+
+        {/* Logo */}
+        <motion.a href="#" whileHover={{ scale: 1.04 }} style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none" }}>
+          <div style={{ width: 32, height: 32, background: "#C9A84C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ fontWeight: 900, color: "#0A0A0A", fontSize: 16, lineHeight: 1 }}>C</span>
+          </div>
+          <span style={{ color: "#F5F5F5", letterSpacing: "0.25em", fontSize: 18, fontWeight: 900, fontFamily: "'Space Mono', monospace" }}>
+            CRED
+          </span>
+        </motion.a>
+
+        {/* Desktop links */}
+        <ul style={{ display: "flex", alignItems: "center", gap: 28, listStyle: "none", padding: 0 }} className="hidden md:flex">
+          {links.map((l) => (
+            <li key={l.label}>
+              <a href={l.href} style={{ color: "#888888", fontSize: 14, fontWeight: 500, letterSpacing: "0.05em", textDecoration: "none", transition: "color 0.2s" }}
+                onMouseEnter={(e) => (e.target.style.color = "#C9A84C")}
+                onMouseLeave={(e) => (e.target.style.color = "#888888")}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Right CTA */}
+        <div className="hidden md:flex" style={{ alignItems: "center", gap: 12 }}>
+          <a href="#" style={{ color: "#888888", fontSize: 14, textDecoration: "none" }}>Sign In</a>
+          <motion.button
+            whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+            className="neopop-btn"
+            style={{ fontSize: 14, padding: "10px 20px" }}
+          >
+            Download App
+          </motion.button>
+        </div>
+
+        {/* Mobile hamburger */}
+        <button onClick={() => setOpen(!open)} style={{ background: "none", border: "none", color: "#F5F5F5", fontSize: 22, cursor: "pointer" }} className="md:hidden">
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            style={{ overflow: "hidden", background: "#111111", borderTop: "1px solid #2A2A2A" }}
+          >
+            <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+              {links.map((l) => (
+                <a key={l.label} href={l.href} onClick={() => setOpen(false)} style={{ color: "#888888", fontSize: 16, textDecoration: "none" }}>
+                  {l.label}
+                </a>
+              ))}
+              <button className="neopop-btn" style={{ fontSize: 14, padding: "12px 20px", marginTop: 8 }}>
+                Download App
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
+}
+
+================================================================================
+FILE: src\components\NeoPOPShowcase.jsx
+================================================================================
+import { motion } from "framer-motion";
+
+const cards = [
+  {
+    title: "CRED Store",
+    subtitle: "Premium products, member prices",
+    tag: "SHOP NOW",
+    bg: "#161616",
+    accent: "#C9A84C",
+    emoji: "🛍️",
+  },
+  {
+    title: "CRED Travel",
+    subtitle: "Fly premium, pay less",
+    tag: "BOOK NOW",
+    bg: "#0D1A0D",
+    accent: "#3FCE7A",
+    emoji: "✈️",
+  },
+  {
+    title: "CRED Mint",
+    subtitle: "Earn while you save",
+    tag: "INVEST",
+    bg: "#0D0D1A",
+    accent: "#6E8CFF",
+    emoji: "💎",
+  },
+  {
+    title: "CRED Garage",
+    subtitle: "Smart car management",
+    tag: "EXPLORE",
+    bg: "#1A0D0D",
+    accent: "#FF7A5C",
+    emoji: "🚗",
+  },
+];
+
+export default function NeoPOPShowcase() {
+  return (
+    <section className="relative bg-cred-black py-28 px-6 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <p className="font-mono text-cred-gold text-xs tracking-[0.3em] uppercase mb-4">
+            — The CRED Universe —
+          </p>
+          <h2 className="font-display text-[clamp(2.5rem,7vw,6rem)] leading-none text-cred-white">
+            ONE APP.
+          </h2>
+          <h2 className="font-display text-[clamp(2.5rem,7vw,6rem)] leading-none gold-gradient">
+            INFINITE REWARDS.
+          </h2>
+        </motion.div>
+
+        {/* NeoPOP Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {cards.map((card, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.12 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="group cursor-pointer relative"
+              style={{ background: card.bg }}
+            >
+              {/* NeoPOP shadow */}
+              <div
+                className="absolute inset-0 translate-x-2 translate-y-2 -z-10 group-hover:translate-x-3 group-hover:translate-y-3 transition-transform duration-200"
+                style={{ background: card.accent + "30" }}
+              />
+              <div
+                className="absolute inset-0 border-2 group-hover:opacity-100 opacity-0 transition-opacity duration-300"
+                style={{ borderColor: card.accent }}
+              />
+
+              <div className="p-8">
+                <div className="text-4xl mb-6">{card.emoji}</div>
+                <h3 className="font-display text-2xl text-cred-white mb-2">
+                  {card.title}
+                </h3>
+                <p className="text-cred-muted text-sm font-body mb-8">
+                  {card.subtitle}
+                </p>
+                <div
+                  className="inline-block font-mono text-xs tracking-widest px-3 py-1.5 border"
+                  style={{ color: card.accent, borderColor: card.accent + "80" }}
+                >
+                  {card.tag} →
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5 }}
+          className="text-center mt-16"
+        >
+          <motion.button
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className="neopop-btn bg-cred-gold text-cred-black font-body font-bold px-10 py-4 text-base tracking-wide"
+          >
+            Explore All Features
+          </motion.button>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\SecuritySection.jsx
+================================================================================
+import { motion } from "framer-motion";
+import { FiShield, FiLock, FiEye, FiServer, FiAlertCircle, FiCheckCircle } from "react-icons/fi";
+
+const points = [
+  { icon: FiShield, title: "256-bit SSL Encryption", desc: "All data in transit protected with bank-grade TLS." },
+  { icon: FiLock, title: "Secure Data Vault", desc: "Financial data stored in isolated encrypted containers." },
+  { icon: FiEye, title: "Zero Data Selling", desc: "CRED never sells your personal or financial data. Ever." },
+  { icon: FiServer, title: "RBI Compliant", desc: "Fully regulated under all Indian financial laws." },
+  { icon: FiAlertCircle, title: "Fraud Detection AI", desc: "Real-time AI flags suspicious activity 24/7." },
+  { icon: FiCheckCircle, title: "Biometric Auth", desc: "Face ID / fingerprint verification on every login." },
+];
+
+export default function SecuritySection() {
+  return (
+    <section style={{ background: "#111111", padding: "0 24px", position: "relative", overflow: "hidden" }}>
+      <div className="divider-gold" />
+      <div style={{
+        position: "absolute", inset: 0, pointerEvents: "none", opacity: 0.02,
+        backgroundImage: "linear-gradient(#C9A84C 1px, transparent 1px), linear-gradient(90deg, #C9A84C 1px, transparent 1px)",
+        backgroundSize: "60px 60px",
+      }} />
+
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 0", position: "relative", zIndex: 1 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}
+          className="block">
+          {/* Shield visual */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+          >
+            <div style={{ position: "relative", width: 256, height: 256, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <motion.div animate={{ rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                style={{ position: "absolute", inset: 0, borderRadius: "50%", border: "1px dashed rgba(201,168,76,0.15)" }} />
+              <motion.div animate={{ rotate: -360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+                style={{ position: "absolute", inset: "16%", borderRadius: "50%", border: "1px dashed rgba(201,168,76,0.25)" }} />
+              <div style={{ width: 112, height: 112, background: "rgba(201,168,76,0.08)", border: "2px solid #C9A84C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <FiShield style={{ color: "#C9A84C", fontSize: 48 }} />
+              </div>
+            </div>
+            <div style={{ marginTop: 24, border: "1px solid rgba(63,206,122,0.3)", background: "rgba(63,206,122,0.05)", padding: "10px 24px", display: "flex", alignItems: "center", gap: 10 }}>
+              <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#3FCE7A", display: "inline-block" }} />
+              <span style={{ fontFamily: "'Space Mono', monospace", color: "#3FCE7A", fontSize: 12, letterSpacing: "0.2em" }}>ALL SYSTEMS SECURE</span>
+            </div>
+          </motion.div>
+
+          {/* Points */}
+          <div>
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} style={{ marginBottom: 32 }}>
+              <p style={{ color: "#C9A84C", fontSize: 11, letterSpacing: "0.35em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", marginBottom: 12 }}>
+                — Security First —
+              </p>
+              <h2 style={{ fontSize: "clamp(2rem, 5vw, 4.5rem)", fontWeight: 900, lineHeight: 0.9, color: "#F5F5F5", textTransform: "uppercase", marginBottom: 12 }}>
+                Your Money, <span className="gold-text">Protected.</span>
+              </h2>
+              <p style={{ color: "#888888", fontSize: 15, lineHeight: 1.7 }}>
+                Security isn't a feature at CRED — it's the foundation everything is built on.
+              </p>
+            </motion.div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              {points.map((pt, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  style={{ display: "flex", gap: 10, padding: 14, background: "#0A0A0A", border: "1px solid #2A2A2A", transition: "border-color 0.3s", cursor: "default" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(201,168,76,0.3)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = "#2A2A2A")}
+                >
+                  <div style={{ width: 32, height: 32, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(201,168,76,0.2)", marginTop: 2 }}>
+                    <pt.icon style={{ color: "#C9A84C", fontSize: 14 }} />
+                  </div>
+                  <div>
+                    <p style={{ color: "#F5F5F5", fontSize: 13, fontWeight: 600 }}>{pt.title}</p>
+                    <p style={{ color: "#888888", fontSize: 12, marginTop: 2, lineHeight: 1.5 }}>{pt.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="divider-dark" />
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\StatsSection.jsx
+================================================================================
+import { useState, useEffect } from "react";
+import { useInView } from "react-intersection-observer";
+import { motion } from "framer-motion";
+
+function AnimCounter({ value, suffix, decimals = 0 }) {
+  const [count, setCount] = useState(0);
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.5 });
+
+  useEffect(() => {
+    if (!inView) return;
+    let frame;
+    const duration = 2200;
+    const start = performance.now();
+    const animate = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(parseFloat((eased * value).toFixed(decimals)));
+      if (progress < 1) frame = requestAnimationFrame(animate);
+      else setCount(value);
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, value, decimals]);
+
+  return <span ref={ref}>{decimals ? count.toFixed(decimals) : Math.round(count)}{suffix}</span>;
+}
+
+const stats = [
+  { value: 12, suffix: "M+", label: "CRED Members", sub: "Creditworthy Indians" },
+  { value: 4200, suffix: "Cr+", label: "Bills Paid", sub: "Every month" },
+  { value: 4.9, suffix: "", label: "App Store Rating", sub: "2M+ reviews", decimals: 1 },
+  { value: 1000, suffix: "+", label: "Brand Partners", sub: "Exclusive deals" },
+];
+
+export default function StatsSection() {
+  return (
+    <section style={{ background: "#0A0A0A", position: "relative", overflow: "hidden" }}>
+      <div style={{
+        position: "absolute", inset: 0, pointerEvents: "none",
+        background: "radial-gradient(ellipse 80% 40% at 50% 50%, rgba(201,168,76,0.06), transparent)",
+      }} />
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
+        <p style={{ textAlign: "center", color: "#888888", fontSize: 11, letterSpacing: "0.35em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", paddingTop: 56, marginBottom: 48 }}>
+          — By The Numbers —
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 1, background: "#2A2A2A" }}>
+          {stats.map((s, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              style={{ background: "#0A0A0A", padding: 40, textAlign: "center", cursor: "default", transition: "background 0.3s" }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = "#111111")}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "#0A0A0A")}
+            >
+              <div className="gold-text" style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)", fontWeight: 900, lineHeight: 1, marginBottom: 8 }}>
+                <AnimCounter value={s.value} suffix={s.suffix} decimals={s.decimals || 0} />
+              </div>
+              <p style={{ color: "#F5F5F5", fontWeight: 600, fontSize: 14, marginBottom: 4 }}>{s.label}</p>
+              <p style={{ color: "#888888", fontSize: 12, letterSpacing: "0.05em" }}>{s.sub}</p>
+            </motion.div>
+          ))}
+        </div>
+        <div style={{ paddingBottom: 56 }} />
+      </div>
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\TestimonialsSection.jsx
+================================================================================
+import { motion } from "framer-motion";
+
+const reviews = [
+  { name: "Priya S.", city: "Bangalore", coins: "8,240", score: 812, text: "CRED made me actually excited to pay my bills. The rewards are genuinely useful — not just points collecting dust." },
+  { name: "Rahul M.", city: "Hyderabad", coins: "15,620", score: 831, text: "Credit score tracking alone is worth it. Clear, honest, actually actionable — not vague suggestions." },
+  { name: "Sneha I.", city: "Chennai", coins: "11,800", score: 798, text: "As a CA I'm skeptical of fintech promises. CRED delivers. Transparent, no hidden charges, real rewards." },
+  { name: "Arjun N.", city: "Mumbai", coins: "22,410", score: 844, text: "CRED Travel saved me ₹12,000 on my last business trip. Member perks are genuinely premium." },
+  { name: "Kavya R.", city: "Pune", coins: "6,990", score: 807, text: "The UX is flawless. Every interaction feels intentional. This is what fintech should look like." },
+  { name: "Vikram S.", city: "Delhi", coins: "31,200", score: 856, text: "Finally a fintech that respects your intelligence. No spam, no dark patterns — just value." },
+];
+
+export default function TestimonialsSection() {
+  return (
+    <section style={{ background: "#0A0A0A", padding: "0 24px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 0" }}>
+        <div style={{ marginBottom: 48 }}>
+          <p style={{ color: "#C9A84C", fontSize: 11, letterSpacing: "0.35em", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", marginBottom: 12 }}>
+            — Member Stories —
+          </p>
+          <h2 style={{ fontSize: "clamp(2.5rem, 7vw, 6rem)", fontWeight: 900, lineHeight: 0.9, color: "#F5F5F5", textTransform: "uppercase" }}>
+            The CRED <span className="gold-text">Difference.</span>
+          </h2>
+        </div>
+
+        {/* Store ratings */}
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 40 }}>
+          {[{ store: "App Store", rating: "4.9", count: "2M+", emoji: "🍎" }, { store: "Google Play", rating: "4.7", count: "5M+", emoji: "🤖" }].map((s, i) => (
+            <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid #2A2A2A", padding: "16px 24px", display: "flex", alignItems: "center", gap: 14 }}>
+              <span style={{ fontSize: 24 }}>{s.emoji}</span>
+              <div>
+                <p style={{ color: "#888888", fontSize: 11 }}>{s.store}</p>
+                <p style={{ color: "#C9A84C", fontWeight: 900, fontSize: 22 }}>{s.rating} ★</p>
+                <p style={{ color: "#888888", fontSize: 11 }}>{s.count} reviews</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Grid */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 12 }}>
+          {reviews.map((r, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.07 }}
+              whileHover={{ y: -4 }}
+              style={{ background: "#111111", border: "1px solid #2A2A2A", padding: 24, cursor: "default", transition: "border-color 0.3s" }}
+              onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(201,168,76,0.3)")}
+              onMouseLeave={(e) => (e.currentTarget.style.borderColor = "#2A2A2A")}
+            >
+              <div style={{ display: "flex", gap: 2, marginBottom: 12 }}>
+                {"★★★★★".split("").map((s, j) => (
+                  <span key={j} style={{ color: "#C9A84C", fontSize: 12 }}>{s}</span>
+                ))}
+              </div>
+              <p style={{ color: "#F5F5F5", fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>"{r.text}"</p>
+              <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #2A2A2A", paddingTop: 12 }}>
+                <div>
+                  <p style={{ color: "#F5F5F5", fontSize: 14, fontWeight: 600 }}>{r.name}</p>
+                  <p style={{ color: "#888888", fontSize: 12 }}>{r.city}</p>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <p style={{ color: "#C9A84C", fontSize: 12, fontFamily: "'Space Mono', monospace" }}>{r.coins} coins</p>
+                  <p style={{ color: "#3FCE7A", fontSize: 12, fontFamily: "'Space Mono', monospace" }}>Score: {r.score}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\components\TrustSection.jsx
+================================================================================
+import { motion } from "framer-motion";
+import { useReveal } from "../hooks/useReveal";
+import { FiShield, FiStar, FiUsers, FiAward } from "react-icons/fi";
+
+const pillars = [
+  { icon: FiShield, title: "Bank-grade Security", desc: "256-bit encryption protects every transaction you make on CRED." },
+  { icon: FiStar, title: "Members Only", desc: "CRED is exclusive to high credit score holders — that's a privilege." },
+  { icon: FiUsers, title: "12M+ Members", desc: "India's most trusted community of creditworthy individuals." },
+  { icon: FiAward, title: "RBI Regulated", desc: "Fully compliant with all Reserve Bank of India guidelines." },
+];
+
+export default function TrustSection() {
+  const ref = useReveal();
+
+  return (
+    <section className="relative bg-cred-dark py-28 px-6 overflow-hidden">
+      {/* Gold divider line */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-cred-gold to-transparent" />
+
+      <div className="max-w-7xl mx-auto">
+        {/* Heading */}
+        <div ref={ref} className="reveal text-center mb-20">
+          <p className="font-mono text-cred-gold text-xs tracking-[0.3em] uppercase mb-4">
+            — Why CRED —
+          </p>
+          <h2 className="font-display text-[clamp(2.5rem,7vw,6rem)] leading-none text-cred-white">
+            NOT EVERYONE
+          </h2>
+          <h2 className="font-display text-[clamp(2.5rem,7vw,6rem)] leading-none gold-gradient">
+            GETS IN.
+          </h2>
+          <p className="mt-6 text-cred-muted font-body text-lg max-w-2xl mx-auto leading-relaxed">
+            CRED is built for the financially responsible. If your credit score qualifies,
+            you get access to an exclusive world of rewards, cashback, and perks.
+          </p>
+        </div>
+
+        {/* Pillars grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger">
+          {pillars.map((p, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              whileHover={{ y: -8 }}
+              className="neopop-card glass p-8 group cursor-default"
+            >
+              <div className="w-12 h-12 border border-cred-gold/40 flex items-center justify-center mb-6 group-hover:border-cred-gold transition-colors duration-300">
+                <p.icon className="text-cred-gold text-xl" />
+              </div>
+              <h3 className="font-display text-xl tracking-wide text-cred-white mb-3">
+                {p.title}
+              </h3>
+              <p className="text-cred-muted text-sm font-body leading-relaxed">
+                {p.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Big quote */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.3 }}
+          className="mt-24 text-center border-t border-cred-border pt-16"
+        >
+          <blockquote className="font-display text-[clamp(1.5rem,4vw,3rem)] text-cred-white max-w-4xl mx-auto leading-tight">
+            "CRED exists for those who{" "}
+            <span className="gold-gradient">choose responsibility</span>
+            {" "}over impulse."
+          </blockquote>
+          <p className="mt-4 text-cred-muted font-mono text-sm">— Kunal Shah, Founder</p>
+        </motion.div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-cred-border to-transparent" />
+    </section>
+  );
+}
+
+================================================================================
+FILE: src\hooks\useReveal.js
+================================================================================
+import { useEffect, useRef } from "react";
+
+export const useReveal = (threshold = 0.12) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("visible");
+          observer.unobserve(el);
+        }
+      },
+      { threshold }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold]);
+  return ref;
+};
+
+================================================================================
+FILE: src\index.css
+================================================================================
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-cblack: #0A0A0A;
+  --color-cdark: #111111;
+  --color-ccard: #161616;
+  --color-cborder: #2A2A2A;
+  --color-cgold: #C9A84C;
+  --color-cgold-light: #F5D78E;
+  --color-cwhite: #F5F5F5;
+  --color-cmuted: #888888;
+  --color-cgreen: #3FCE7A;
+  --color-cred-alert: #E03C3C;
+  --color-cblue: #6E8CFF;
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-gold: pulseGold 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-rev: marquee 30s linear infinite reverse;
+  --animate-spin-slow: spin 20s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-16px); }
+  }
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+    50% { box-shadow: 0 0 0 14px rgba(201,168,76,0); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+/* =============================================
+   BASE RESET
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #0A0A0A;
+  color: #F5F5F5;
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 2px; }
+
+/* =============================================
+   UTILITY CLASSES
+   ============================================= */
+
+.gold-text {
+  background: linear-gradient(135deg, #C9A84C 0%, #F5D78E 50%, #C9A84C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #C9A84C 0%, #F5D78E 30%, #fff8e1 50%, #F5D78E 70%, #C9A84C 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* =============================================
+   NEOPOP BUTTON
+   FIX: Uses box-shadow instead of ::after pseudo-element.
+   The old ::after with z-index:-1 caused sections to overlap
+   because stacking contexts were broken.
+   ============================================= */
+.neopop-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 4px 4px 0px #7A5E1A;
+  border: none;
+  outline: none;
+  background: #C9A84C;
+  color: #0A0A0A;
+}
+.neopop-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #7A5E1A;
+}
+.neopop-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #7A5E1A;
+}
+
+.neopop-btn-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 4px 4px 0px rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  outline: none;
+  background: transparent;
+  color: #F5F5F5;
+}
+.neopop-btn-outline:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px rgba(255,255,255,0.15);
+}
+.neopop-btn-outline:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px rgba(255,255,255,0.1);
+}
+
+/* =============================================
+   NEOPOP CARD
+   FIX: Uses box-shadow instead of ::after pseudo-element.
+   ============================================= */
+.neopop-card {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 5px 5px 0px #7A5E1A;
+}
+.neopop-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px #7A5E1A;
+}
+
+/* =============================================
+   DIVIDERS
+   ============================================= */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+}
+.divider-dark {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #2A2A2A, transparent);
+}
+
+/* =============================================
+   MARQUEE
+   ============================================= */
+.marquee-wrap { overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: marquee 30s linear infinite; }
+.marquee-track-rev { display: inline-flex; animation: marquee 30s linear infinite reverse; }
+
+/* =============================================
+   SCROLL REVEAL
+   ============================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+================================================================================
+FILE: src\main.jsx
+================================================================================
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+================================================================================
+FILE: vite.config.js
+================================================================================
+import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
